@@ -1,0 +1,230 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: #eef2f7;
+    color: #1e2a3a;
+    line-height: 1.5;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+p {
+    margin-bottom: 15px;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, #2c3e6e, #1a2a4a);
+    color: white;
+    padding: 2rem;
+    border-radius: 30px 30px 30px 15px;
+    margin-bottom: 2rem;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+.header h1 {
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Cards */
+.card {
+    background: white;
+    padding: 1.8rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+    font-size: 1.3rem;
+}
+
+.card-header {
+    font-size: 1.5rem;
+    border-right: 5px solid rgb(76, 117, 194);
+    border-left: 5px solid rgb(76, 117, 194);
+    padding:10px;
+    background-color: #dae9ff;
+}
+
+.card h2 {
+    padding-left: 1rem;
+    margin-bottom: 1.2rem;
+    text-shadow: 2px 2px  #9ebaf1;
+}
+.card h3 {
+    margin: 0.5rem 0 0.5rem 0;
+    color: #1f4a6e;
+}
+/* Кислоты и щелочи */
+.img-acids {
+   float: right;
+    width: 30%; 
+}
+
+/* Шкала pH */
+.img-ph {
+    width: 100%;
+}
+.ph-scale {
+    margin-left: 30px;
+}
+
+/* Опасные средства */
+.img-danger {
+    float: right;
+    width: 40%;
+}
+   
+
+/* Таблица */
+.table-wrapper {
+    overflow-x: auto;
+}
+.substances-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fefefe;
+    table-layout: fixed;  /* Позволяет управлять шириной колонок */
+}
+.substances-table th, 
+.substances-table td {
+    border: 1px solid #8da7d8;
+    padding: 10px 12px;
+    vertical-align: top;
+}
+.substances-table th {
+    background: #dbe5f3;
+    color: #1e3a5f;
+}
+
+/* Управление шириной колонок */
+/* Колонка со средством - самая широкая */
+.substances-table th:nth-child(1),
+.substances-table td:nth-child(1) {
+    width: 25%;
+}
+
+/* Колонка с опасным веществом */
+.substances-table th:nth-child(2),
+.substances-table td:nth-child(2) {
+    width: 25%;
+}
+
+/* Колонка с pH - ЗДЕСЬ ЗАДАЁТСЯ МИНИМАЛЬНАЯ ШИРИНА */
+.substances-table th:nth-child(3),
+.substances-table td:nth-child(3) {
+    width: 8%;
+    min-width: 70px;   /* ← минимальная ширина для колонки pH */
+    white-space: nowrap; /* Чтобы значение pH не переносилось на новую строку */
+}
+
+/* Колонка "Чем опасно" */
+.substances-table th:nth-child(4),
+.substances-table td:nth-child(4) {
+    width: 43%;
+}
+
+/* Если нужно, чтобы на маленьких экранах pH не сжималась слишком сильно */
+@media (max-width: 600px) {
+    .substances-table th:nth-child(3),
+    .substances-table td:nth-child(3) {
+        min-width: 60px;
+    }
+    
+    /* На очень маленьких экранах всё равно разрешаем перенос для читаемости */
+    .substances-table {
+        table-layout: auto;
+    }
+}
+
+/* Эксперименты */
+.experiment {
+    border-bottom: 1px solid #dde4ec;
+    padding: 1rem 0;
+}
+.experiment:last-child {
+    border-bottom: none;
+}
+.exp-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    align-items: flex-start;
+}
+.exp-img {
+    max-width: 280px;
+    width: 100%;
+    border-radius: 18px;
+    background: #eef2fa;
+    padding: 8px;
+    object-fit: cover;
+}
+.results-table ul {
+    list-style-type: none;
+}
+.results-table li {
+    margin: 8px 0;
+    padding-left: 20px;
+    position: relative;
+}
+
+/* Безопасность */
+.safety {
+    background: #fff2ea;
+    padding: 0.5rem;
+    padding-left: 2rem;
+    border-radius: 24px;
+    margin-top: 1rem;
+}
+.safety h3 {
+    color: #b45f06;
+    margin-left: -1rem;
+}
+.download-link {
+    display: inline-block;
+    background: #2c6e9e;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 40px;
+    text-decoration: none;
+    margin-top: 0.5rem;
+}
+.download-link:hover {
+    background: #1b4e72;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 1.5rem;
+    color: #4a627a;
+    font-size: 0.9rem;
+    border-top: 1px solid #cbdbe2;
+    margin-top: 2rem;
+}
+
+/* Адаптив */
+@media (max-width: 700px) {
+    body {
+        padding: 12px;
+    }
+    .header h1 {
+        font-size: 1.6rem;
+    }
+    .exp-content {
+        flex-direction: column;
+    }
+    .exp-img {
+        max-width: 100%;
+    }
+    .card {
+        padding: 1.2rem;
+    }
+}
